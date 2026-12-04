@@ -1,5 +1,9 @@
 name: twitch-notify
 on:
+  push:
+    paths:
+      - ".github/workflows/twitch-notify.yml"
+      - "twitch_notify.py"
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
