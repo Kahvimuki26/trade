@@ -5,26 +5,33 @@ on:
       - ".github/workflows/twitch-notify.yml"
       - "twitch_notify.py"
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/20 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: twitch-notify
+  cancel-in-progress: false
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
-      - name: Check stream
+      - name: Watch stream
         env:
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           STREAMER: kathi
           GAMES: Marbles on Stream,Just Chatting
+          LOOP_SECONDS: "20700"
+          INTERVAL: "15"
         run: python3 twitch_notify.py
       - name: Save state
+        if: always()
         run: |
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
           git add state.json
-          git diff --cached --quiet || (git commit -m "state" && git push)
+          git diff --cached --quiet || (git pull -q --rebase && git push)
