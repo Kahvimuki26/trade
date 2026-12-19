@@ -1,0 +1,28 @@
+name: twitch-chat
+on:
+  push:
+    paths:
+      - ".github/workflows/twitch-chat.yml"
+      - "twitch_chat_notify.py"
+  schedule:
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: twitch-chat
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: Watch chat
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          CHANNELS: "emiru"
+          WORDS: "me"
+          COOLDOWN: "6"
+          LOOP_SECONDS: "20700"
+        run: python3 twitch_chat_notify.py
