@@ -1,11 +1,9 @@
 name: twitch-chat
+# Alerts are OFF: no push/schedule triggers. To re-enable, add back:
+#   push: {paths: [".github/workflows/twitch-chat.yml", "twitch_chat_notify.py"]}
+#   schedule: [{cron: "*/20 * * * *"}]
+# and set CHANNELS / WORDS below.
 on:
-  push:
-    paths:
-      - ".github/workflows/twitch-chat.yml"
-      - "twitch_chat_notify.py"
-  schedule:
-    - cron: "*/20 * * * *"
   workflow_dispatch:
 permissions:
   contents: read
